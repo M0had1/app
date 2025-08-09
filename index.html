@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Stars Daycare - Nurturing Young Minds</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #4facfe;
+            --warning-color: #f093fb;
+            --danger-color: #ff6b6b;
+            --light-bg: #f8fafc;
+            --dark-bg: #2c3e50;
+            --text-primary: #2c3e50;
+            --text-secondary: #6c757d;
+            --border-radius: 20px;
+            --box-shadow: 0 8px 32px rgba(102,126,234,0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Enhanced Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(102,126,234,0.8) 0%, rgba(118,75,162,0.8) 50%, rgba(240,147,251,0.8) 100%), url('uploads/background_images/martial_arts_background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 120px 0 100px 0;
+            border-radius: 0 0 50px 50px;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* Enhanced Cards */
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Enhanced Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-primary) !important;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Enhanced Buttons */
+        .btn {
+            border-radius: 50px;
+            font-weight: 600;
+            padding: 12px 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.3);
+        }
+
+        .btn-outline-primary {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Sections */
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        /* Enhanced Staff Cards */
+        .staff-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .staff-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .staff-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .staff-card:hover .staff-image {
+            transform: scale(1.1);
+            border-color: var(--secondary-color);
+        }
+
+        /* Enhanced Testimonials */
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            margin: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--primary-color);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 4rem 0 2rem;
+            border-radius: 50px 50px 0 0;
+            margin-top: 4rem;
+        }
+
+        .footer h5 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .feature-card {
+                margin-bottom: 2rem;
+            }
+            
+            .hero-section {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Enhanced Form Styling */
+        .form-control {
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            padding: 12px 20px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25);
+            background: white;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Enhanced Alert Styling */
+        .alert {
+            border-radius: 15px;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+        }
+
+        /* Scroll Animations */
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-animate].animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <script>
+    // Fade-in on scroll for elements with [data-animate]
+    document.addEventListener('DOMContentLoaded', function() {
+        const animatedEls = document.querySelectorAll('[data-animate]');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, { threshold: 0.1 });
+        animatedEls.forEach(el => observer.observe(el));
+    });
+    </script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <?php
+    // Display success or error messages
+    if (isset($_GET['success'])) {
+        echo '<div class="alert alert-success alert-dismissible fade show" role="alert" style="position: fixed; top: 80px; right: 20px; z-index: 1050; max-width: 400px;">
+                <i class="fas fa-check-circle me-2"></i>' . htmlspecialchars($_GET['success']) . '
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>';
+    }
+    if (isset($_GET['error'])) {
+        echo '<div class="alert alert-danger alert-dismissible fade show" role="alert" style="position: fixed; top: 80px; right: 20px; z-index: 1050; max-width: 400px;">
+                <i class="fas fa-exclamation-circle me-2"></i>' . htmlspecialchars($_GET['error']) . '
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+              </div>';
+    }
+    ?>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-star text-warning me-2"></i> Little Stars Daycare
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#staff">Staff</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#enrollment">Enroll</a>
+                    </li>
+                    <li class="nav-item">
+                        <div class="dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Portal Login
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="staff/login.php"><i class="fas fa-user-tie me-2"></i>Staff Portal</a></li>
+                                <li><a class="dropdown-item" href="parent/login.php"><i class="fas fa-users me-2"></i>Parent Portal</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary text-white ms-2" href="admin/login.php">Admin Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center hero-content justify-content-center">
+                <div class="col-lg-8 text-center" data-animate>
+                    <h1 class="hero-title"><?php echo htmlspecialchars($settings['hero_title'] ?? 'Welcome to Little Stars Daycare'); ?></h1>
+                    <p class="hero-subtitle"><?php echo htmlspecialchars($settings['hero_subtitle'] ?? 'Where every child shines bright! We provide a nurturing, educational environment for children ages 2 to 10 years.'); ?></p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#enrollment" class="btn btn-light btn-lg">
+                            <i class="fas fa-rocket me-2"></i><?php echo htmlspecialchars($settings['hero_primary_button'] ?? 'Enroll Now'); ?>
+                        </a>
+                        <a href="#about" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-info-circle me-2"></i><?php echo htmlspecialchars($settings['hero_secondary_button'] ?? 'Learn More'); ?>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <style>
+
+    </style>
+
+    <?php
+    // Load About Us and Gallery from system_settings
+    $host = 'localhost';
+    $dbname = 'daycare_db';
+    $username = 'root';
+    $password = '';
+
+    try {
+        $pdo = new PDO("mysql:host=$host;dbname=$dbname", $username, $password);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $stmt = $pdo->query("SELECT setting_key, setting_value FROM system_settings");
+        $settings_data = $stmt->fetchAll();
+        $settings = [];
+        foreach ($settings_data as $setting) {
+            $settings[$setting['setting_key']] = $setting['setting_value'];
+        }
+    } catch (PDOException $e) {
+        $settings = [];
+    }
+    $aboutUs = $settings['about_us'] ?? '';
+    $gallery = $settings['about_us_gallery'] ?? '';
+    $galleryImages = array_filter(array_map('trim', explode(',', $gallery)));
+    
+    // Debug: Display settings (remove this after debugging)
+    if (isset($_GET['debug']) && $_GET['debug'] === 'settings') {
+        echo '<div style="background: #f8f9fa; padding: 20px; margin: 20px; border: 1px solid #ddd; border-radius: 5px;">';
+        echo '<h4>Debug: Loaded Settings</h4>';
+        echo '<pre>' . print_r($settings, true) . '</pre>';
+        echo '<h4>About Us Text:</h4>';
+        echo '<pre>' . htmlspecialchars($aboutUs) . '</pre>';
+        echo '<h4>Gallery Images:</h4>';
+        echo '<pre>' . print_r($galleryImages, true) . '</pre>';
+        echo '</div>';
+    }
+    ?>
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center" data-animate>
+                    <h2 class="section-title"><?php echo htmlspecialchars($settings['app_name'] ?? 'About Little Stars Daycare'); ?></h2>
+                    <?php if ($aboutUs): ?>
+                        <p class="lead fs-5"><?php echo nl2br(htmlspecialchars($aboutUs)); ?></p>
+                    <?php else: ?>
+                        <p class="lead fs-5">Founded in 2010, Little Stars Daycare has been providing exceptional early childhood education and care for over a decade. Our mission is to create a safe, nurturing environment where children can learn, grow, and develop their full potential.</p>
+                    <?php endif; ?>
+                </div>
+            </div>
+            
+            <?php if ($galleryImages): ?>
+            <div class="row justify-content-center mb-5" data-animate>
+                <?php foreach ($galleryImages as $img): ?>
+                    <div class="col-6 col-md-3 mb-3">
+                        <div class="gallery-item">
+                            <img src="<?php echo htmlspecialchars($img); ?>" alt="About Us Gallery Image" class="img-fluid rounded shadow-sm gallery-image">
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4" data-animate>
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="<?php echo htmlspecialchars($settings['feature1_icon'] ?? 'fas fa-heart'); ?>"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-3"><?php echo htmlspecialchars($settings['feature1_title'] ?? 'Nurturing Care'); ?></h5>
+                        <p class="card-text text-muted"><?php echo htmlspecialchars($settings['feature1_description'] ?? 'We provide loving, individualized care that meets each child\'s unique needs and developmental stage.'); ?></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-animate>
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="<?php echo htmlspecialchars($settings['feature2_icon'] ?? 'fas fa-graduation-cap'); ?>"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-3"><?php echo htmlspecialchars($settings['feature2_title'] ?? 'Educational Excellence'); ?></h5>
+                        <p class="card-text text-muted"><?php echo htmlspecialchars($settings['feature2_description'] ?? 'Our curriculum is designed to foster cognitive, social, and emotional development through play-based learning.'); ?></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4" data-animate>
+                    <div class="feature-card h-100">
+                        <div class="feature-icon">
+                            <i class="<?php echo htmlspecialchars($settings['feature3_icon'] ?? 'fas fa-shield-alt'); ?>"></i>
+                        </div>
+                        <h5 class="card-title fw-bold mb-3"><?php echo htmlspecialchars($settings['feature3_title'] ?? 'Safe Environment'); ?></h5>
+                        <p class="card-text text-muted"><?php echo htmlspecialchars($settings['feature3_description'] ?? 'Your child\'s safety is our top priority with secure facilities and trained staff.'); ?></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .gallery-image {
+            height: 150px;
+            object-fit: cover;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102,126,234,0.3), rgba(118,75,162,0.3));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+    </style>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);">
+        <div class="container">
+            <h2 class="section-title" data-animate>Our Services</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-animate>
+                    <div class="service-card h-100">
+                        <div class="service-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h5 class="service-title">Early Childhood (2-5 years)</h5>
+                        <p class="service-description">Foundation building program with play-based learning, social development, and early academic skills.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i>Language and communication</li>
+                            <li><i class="fas fa-check"></i>Motor skills development</li>
+                            <li><i class="fas fa-check"></i>Social and emotional growth</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-animate>
+                    <div class="service-card h-100">
+                        <div class="service-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h5 class="service-title">Elementary Support (6-8 years)</h5>
+                        <p class="service-description">After-school care and homework support for elementary school children with engaging activities.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i>Homework assistance</li>
+                            <li><i class="fas fa-check"></i>Creative arts and crafts</li>
+                            <li><i class="fas fa-check"></i>Physical activities and games</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-animate>
+                    <div class="service-card h-100">
+                        <div class="service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5 class="service-title">Older Children (9-10 years)</h5>
+                        <p class="service-description">Specialized care for older children with advanced learning activities and independence building.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i>Advanced learning projects</li>
+                            <li><i class="fas fa-check"></i>Leadership development</li>
+                            <li><i class="fas fa-check"></i>Technology and STEM activities</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .service-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-title {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .service-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+        }
+
+        .service-features li i {
+            color: var(--success-color);
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <!-- Enrollment Section -->
+    <section id="enrollment" class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Enroll Your Child Today</h2>
+                    <p class="lead mb-5">Join our Little Stars family! Complete the enrollment form below and pay the registration fee of 1,000 KSH. We'll review your application and contact you within 24 hours.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <form action="process_enrollment.php" method="POST" id="enrollmentForm" enctype="multipart/form-data">
+                                <!-- Child Information -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-child me-2"></i>Child Information
+                                        </h4>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="child_first_name" class="form-label">Child's First Name *</label>
+                                        <input type="text" class="form-control" id="child_first_name" name="child_first_name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="child_last_name" class="form-label">Child's Last Name *</label>
+                                        <input type="text" class="form-control" id="child_last_name" name="child_last_name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="date_of_birth" class="form-label">Date of Birth *</label>
+                                        <input type="date" class="form-control" id="date_of_birth" name="date_of_birth" 
+                                               min="" max="" required>
+                                        <div class="invalid-feedback" id="date_of_birth_error">
+                                            Child must be between 2 and 10 years old for enrollment.
+                                        </div>
+                                        <small class="text-muted">Child must be between 2 and 10 years old</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="gender" class="form-label">Gender *</label>
+                                        <select class="form-control" id="gender" name="gender" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="program_type" class="form-label">Program Type *</label>
+                                        <select class="form-control" id="program_type" name="program_type" required>
+                                            <option value="">Select Program</option>
+                                            <option value="early_childhood">Early Childhood (2-5 years)</option>
+                                            <option value="elementary">Elementary Support (6-8 years)</option>
+                                            <option value="older_children">Older Children (9-10 years)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="allergies" class="form-label">Allergies</label>
+                                        <input type="text" class="form-control" id="allergies" name="allergies" placeholder="e.g., Peanuts, Dairy, etc.">
+                                        <small class="text-muted">Please list any known allergies</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="medical_conditions" class="form-label">Medical Conditions</label>
+                                        <input type="text" class="form-control" id="medical_conditions" name="medical_conditions" placeholder="e.g., Asthma, Diabetes, etc.">
+                                        <small class="text-muted">Please list any medical conditions</small>
+                                    </div>
+                                </div>
+
+                                <!-- Parent Information -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-user me-2"></i>Parent/Guardian Information
+                                        </h4>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parent_name" class="form-label">Parent/Guardian Name *</label>
+                                        <input type="text" class="form-control" id="parent_name" name="parent_name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parent_phone" class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="parent_phone" name="parent_phone" 
+                                               pattern="[0-9]{10}" maxlength="10" 
+                                               placeholder="10 digits only (e.g., 0712345678)" required>
+                                        <div class="invalid-feedback" id="parent_phone_error">
+                                            Please enter a valid 10-digit phone number.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parent_email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="parent_email" name="parent_email" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parent_id_number" class="form-label">ID Number *</label>
+                                        <input type="text" class="form-control" id="parent_id_number" name="parent_id_number" required placeholder="National ID Number">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="emergency_contact" class="form-label">Emergency Contact</label>
+                                        <input type="tel" class="form-control" id="emergency_contact" name="emergency_contact" 
+                                               pattern="[0-9]{10}" maxlength="10" 
+                                               placeholder="10 digits only (e.g., 0712345678)">
+                                        <div class="invalid-feedback" id="emergency_contact_error">
+                                            Please enter a valid 10-digit phone number.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="emergency_contact_name" class="form-label">Emergency Contact Name</label>
+                                        <input type="text" class="form-control" id="emergency_contact_name" name="emergency_contact_name" placeholder="Name of emergency contact person">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parent_id_image" class="form-label">ID Card Image *</label>
+                                        <input type="file" class="form-control" id="parent_id_image" name="parent_id_image" accept="image/*" required>
+                                        <small class="text-muted">Upload a clear image of your national ID card (front side, max 5MB)</small>
+                                        <div class="mt-2">
+                                            <div class="progress" id="uploadProgress" style="display: none;">
+                                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="parent_occupation" class="form-label">Occupation</label>
+                                        <input type="text" class="form-control" id="parent_occupation" name="parent_occupation" placeholder="e.g., Teacher, Engineer, etc.">
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label for="address" class="form-label">Address *</label>
+                                        <textarea class="form-control" id="address" name="address" rows="2" required placeholder="Full residential address"></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- Enrollment Details -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-calendar me-2"></i>Enrollment Details
+                                        </h4>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="enrollment_date" class="form-label">Preferred Start Date *</label>
+                                        <input type="date" class="form-control" id="enrollment_date" name="enrollment_date" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="schedule_type" class="form-label">Schedule Type *</label>
+                                        <select class="form-control" id="schedule_type" name="schedule_type" required>
+                                            <option value="">Select Schedule</option>
+                                            <option value="full_time">Full Time (7:00 AM - 6:00 PM)</option>
+                                            <option value="half_day">Half Day (7:00 AM - 12:00 PM)</option>
+                                            <option value="part_time">Part Time (3 days/week)</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+
+                                <!-- Payment Section -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <h4 class="text-primary mb-3">
+                                            <i class="fas fa-credit-card me-2"></i>Payment Information
+                                        </h4>
+                                        <div class="alert alert-info">
+                                            <strong>Enrollment Fee: 1,000 KSH</strong><br>
+                                            This is a one-time registration fee. Monthly tuition fees will be discussed during the approval process.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="payment_method" class="form-label">Payment Method *</label>
+                                        <select class="form-control" id="payment_method" name="payment_method" required>
+                                            <option value="">Select Payment Method</option>
+                                            <option value="mpesa">M-Pesa</option>
+                                            <option value="airtel_money">Airtel Money</option>
+                                            <option value="bank_transfer">Bank Transfer</option>
+                                            <option value="cash">Cash (at facility)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="payment_phone" class="form-label">Payment Phone Number</label>
+                                        <input type="tel" class="form-control" id="payment_phone" name="payment_phone" 
+                                               pattern="[0-9]{10}" maxlength="10" 
+                                               placeholder="10 digits only (e.g., 0712345678)">
+                                        <div class="invalid-feedback" id="payment_phone_error">
+                                            Please enter a valid 10-digit phone number.
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="payment_confirmed" name="payment_confirmed" required>
+                                            <label class="form-check-label" for="payment_confirmed">
+                                                I confirm that I will pay the enrollment fee of 1,000 KSH upon submission of this form *
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Terms and Conditions -->
+                                <div class="row mb-4">
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="terms_accepted" name="terms_accepted" required>
+                                            <label class="form-check-label" for="terms_accepted">
+                                                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> and understand that enrollment is subject to admin approval *
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="row">
+                                    <div class="col-12 text-center">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                                            <i class="fas fa-paper-plane me-2"></i>Submit Enrollment Application
+                                        </button>
+                                        <p class="text-muted mt-3">
+                                            <small>You will receive a confirmation email within 24 hours. Our admin team will review your application and contact you for the next steps.</small>
+                                        </p>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms and Conditions Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Enrollment Terms and Conditions</h6>
+                    <ol>
+                        <li>Enrollment is subject to availability and admin approval.</li>
+                        <li>A non-refundable enrollment fee of 1,000 KSH is required.</li>
+                        <li>All information provided must be accurate and complete.</li>
+                        <li>We reserve the right to request additional documentation.</li>
+                        <li>Enrollment does not guarantee immediate placement.</li>
+                        <li>Monthly tuition fees will be communicated upon approval.</li>
+                        <li>Parents must provide all required immunization records.</li>
+                        <li>We follow all health and safety regulations.</li>
+                    </ol>
+                    <h6>Privacy Policy</h6>
+                    <p>All personal information provided will be kept confidential and used only for enrollment purposes. We do not share your information with third parties.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Section -->
+    <section id="staff" class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);">
+        <div class="container">
+            <h2 class="section-title" data-animate>Meet Our Staff</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4" data-animate>
+                    <div class="staff-card">
+                        <div class="staff-image-container">
+                            <img src="https://via.placeholder.com/120x120/007bff/ffffff?text=SM" alt="Sarah Mitchell" class="staff-image">
+                            <div class="staff-overlay">
+                                <div class="staff-social">
+                                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="staff-name">Sarah Mitchell</h5>
+                        <p class="staff-position">Director</p>
+                        <p class="staff-description">15+ years experience in early childhood education</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-animate>
+                    <div class="staff-card">
+                        <div class="staff-image-container">
+                            <img src="https://via.placeholder.com/120x120/28a745/ffffff?text=MJ" alt="Maria Johnson" class="staff-image">
+                            <div class="staff-overlay">
+                                <div class="staff-social">
+                                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="staff-name">Maria Johnson</h5>
+                        <p class="staff-position">Lead Teacher</p>
+                        <p class="staff-description">Certified in early childhood development</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-animate>
+                    <div class="staff-card">
+                        <div class="staff-image-container">
+                            <img src="https://via.placeholder.com/120x120/ffc107/ffffff?text=DW" alt="David Wilson" class="staff-image">
+                            <div class="staff-overlay">
+                                <div class="staff-social">
+                                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="staff-name">David Wilson</h5>
+                        <p class="staff-position">Early Childhood Teacher</p>
+                        <p class="staff-description">Specializes in motor skills development</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-animate>
+                    <div class="staff-card">
+                        <div class="staff-image-container">
+                            <img src="https://via.placeholder.com/120x120/dc3545/ffffff?text=LC" alt="Lisa Chen" class="staff-image">
+                            <div class="staff-overlay">
+                                <div class="staff-social">
+                                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="staff-name">Lisa Chen</h5>
+                        <p class="staff-position">Elementary Support Specialist</p>
+                        <p class="staff-description">Expert in elementary education and care</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .staff-image-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .staff-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .staff-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(102,126,234,0.8), rgba(118,75,162,0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .staff-card:hover .staff-overlay {
+            opacity: 1;
+        }
+
+        .staff-card:hover .staff-image {
+            transform: scale(1.1);
+        }
+
+        .staff-social {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: white;
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .staff-name {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .staff-position {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-align: center;
+        }
+
+        .staff-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.5;
+        }
+    </style>
+
+    <!-- Testimonials Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-animate><?php echo htmlspecialchars($settings['testimonials_title'] ?? 'What Parents Say'); ?></h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-animate>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"<?php echo htmlspecialchars($settings['testimonial1_text'] ?? 'Little Stars has been amazing for Emma\'s development. The teachers are caring and the curriculum is excellent.'); ?>"</p>
+                        <div class="testimonial-author">
+                            <strong><?php echo htmlspecialchars($settings['testimonial1_name'] ?? 'Sarah Johnson'); ?></strong>
+                            <span class="testimonial-child">Parent of <?php echo htmlspecialchars($settings['testimonial1_child'] ?? 'Emma'); ?></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4" data-animate>
+                    <div class="testimonial-card">
+                        <div class="testimonial-rating mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"<?php echo htmlspecialchars($settings['testimonial2_text'] ?? 'The staff at Little Stars are professional and caring. Lucas loves coming here every day!'); ?>"</p>
+                        <div class="testimonial-author">
+                            <strong><?php echo htmlspecialchars($settings['testimonial2_name'] ?? 'Michael Chen'); ?></strong>
+                            <span class="testimonial-child">Parent of <?php echo htmlspecialchars($settings['testimonial2_child'] ?? 'Lucas'); ?></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .testimonial-rating {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .testimonial-rating i {
+            color: #ffc107;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .testimonial-author strong {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .testimonial-child {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5" style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);">
+        <div class="container">
+            <h2 class="section-title" data-animate><?php echo htmlspecialchars($settings['contact_title'] ?? 'Contact Us'); ?></h2>
+            <div class="row">
+                <div class="col-lg-6" data-animate>
+                    <div class="contact-info">
+                        <p class="lead mb-4"><?php echo htmlspecialchars($settings['contact_subtitle'] ?? 'Ready to enroll your child? Get in touch with us today!'); ?></p>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <strong>Address:</strong>
+                                <p><?php echo htmlspecialchars($settings['address'] ?? '123 Sunshine Street, Happy City, HC 12345'); ?></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <strong>Phone:</strong>
+                                <p><?php echo htmlspecialchars($settings['phone'] ?? '(555) 123-4567'); ?></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <strong>Email:</strong>
+                                <p><?php echo htmlspecialchars($settings['email'] ?? 'info@littlestarsdaycare.com'); ?></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <strong>Hours:</strong>
+                                <p>Monday - Friday, <?php echo htmlspecialchars($settings['opening_time'] ?? '7:00 AM'); ?> - <?php echo htmlspecialchars($settings['closing_time'] ?? '6:00 PM'); ?></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-animate>
+                    <div class="contact-form-container">
+                        <form action="process_contact.php" method="POST" class="contact-form">
+                            <div class="form-group">
+                                <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" class="form-control" name="phone" 
+                                       pattern="[0-9]{10}" maxlength="10" 
+                                       placeholder="10 digits only (e.g., 0712345678)">
+                                <div class="invalid-feedback">
+                                    Please enter a valid 10-digit phone number.
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                                            <select class="form-control" name="interest">
+                                <option value="">I'm interested in...</option>
+                                <option value="early_childhood">Early Childhood (2-5 years)</option>
+                                <option value="elementary">Elementary Support (6-8 years)</option>
+                                <option value="older_children">Older Children (9-10 years)</option>
+                                <option value="tour">Schedule a Tour</option>
+                                <option value="other">Other</option>
+                            </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" name="message" rows="4" placeholder="Your Message"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .contact-info {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            background: rgba(102,126,234,0.05);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details strong {
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .contact-form-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-animate>
+                    <div class="footer-brand">
+                        <h5><i class="fas fa-star text-warning me-2"></i> Little Stars Daycare</h5>
+                        <p>Nurturing young minds and building bright futures since 2010.</p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link-footer"><i class="fab fa-facebook"></i></a>
+                            <a href="#" class="social-link-footer"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link-footer"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4" data-animate>
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#staff">Our Staff</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#enrollment">Enroll Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4" data-animate>
+                    <h5>Contact Info</h5>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt me-2"></i> <?php echo htmlspecialchars($settings['address'] ?? '123 Sunshine Street, Happy City'); ?></p>
+                        <p><i class="fas fa-phone me-2"></i> <?php echo htmlspecialchars($settings['phone'] ?? '(555) 123-4567'); ?></p>
+                        <p><i class="fas fa-envelope me-2"></i> <?php echo htmlspecialchars($settings['email'] ?? 'info@littlestarsdaycare.com'); ?></p>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="text-center">
+                <p>&copy; 2024 Little Stars Daycare. All rights reserved. | Designed with <i class="fas fa-heart text-danger"></i> for your children</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            const loading = document.getElementById('loading');
+            loading.classList.add('hidden');
+            setTimeout(() => {
+                loading.style.display = 'none';
+            }, 500);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Form validation enhancement
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                const requiredFields = form.querySelectorAll('[required]');
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    } else {
+                        field.classList.remove('is-invalid');
+                    }
+                });
+                
+                // Additional validation for date of birth
+                const dateOfBirthField = form.querySelector('#date_of_birth');
+                if (dateOfBirthField && dateOfBirthField.value) {
+                    if (!validateAge(dateOfBirthField)) {
+                        isValid = false;
+                    }
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields and ensure the child is between 2 and 10 years old.');
+                }
+            });
+        });
+
+        // Enhanced hover effects
+        document.querySelectorAll('.feature-card, .service-card, .staff-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // File upload validation for enrollment form
+        const fileInput = document.getElementById('parent_id_image');
+        if (fileInput) {
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                const progressBar = document.getElementById('uploadProgress');
+                const progressBarInner = progressBar.querySelector('.progress-bar');
+                
+                if (file) {
+                    // Show progress bar
+                    progressBar.style.display = 'block';
+                    
+                    // Simulate upload progress
+                    let progress = 0;
+                    const interval = setInterval(() => {
+                        progress += 10;
+                        progressBarInner.style.width = progress + '%';
+                        
+                        if (progress >= 100) {
+                            clearInterval(interval);
+                            setTimeout(() => {
+                                progressBar.style.display = 'none';
+                                progressBarInner.style.width = '0%';
+                            }, 500);
+                        }
+                    }, 100);
+                    
+                    // Validate file
+                    const maxSize = 5 * 1024 * 1024; // 5MB
+                    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                    
+                    if (file.size > maxSize) {
+                        alert('File size must be less than 5MB.');
+                        this.value = '';
+                    } else if (!allowedTypes.includes(file.type)) {
+                        alert('Please select a valid image file (JPG, PNG, GIF).');
+                        this.value = '';
+                    }
+                }
+            });
+        }
+
+        // Phone number validation for 10 digits only
+        function validatePhoneNumber(input) {
+            const phoneNumber = input.value.replace(/\D/g, ''); // Remove non-digits
+            const errorElement = document.getElementById(input.id + '_error');
+            
+            if (phoneNumber.length !== 10) {
+                input.classList.add('is-invalid');
+                if (errorElement) {
+                    errorElement.style.display = 'block';
+                }
+                return false;
+            } else {
+                input.classList.remove('is-invalid');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+                return true;
+            }
+        }
+
+        // Add phone validation to all phone input fields
+        const phoneInputs = ['parent_phone', 'emergency_contact', 'payment_phone', 'phone'];
+        phoneInputs.forEach(inputId => {
+            const input = document.getElementById(inputId);
+            if (input) {
+                // Only allow digits
+                input.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/\D/g, ''); // Remove non-digits
+                    validatePhoneNumber(this);
+                });
+                
+                // Validate on blur
+                input.addEventListener('blur', function() {
+                    validatePhoneNumber(this);
+                });
+                
+                // Validate on form submission
+                input.addEventListener('invalid', function() {
+                    validatePhoneNumber(this);
+                });
+            }
+        });
+        
+        // Also validate phone fields by name attribute for forms without IDs
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            if (!input.id) {
+                input.addEventListener('input', function(e) {
+                    this.value = this.value.replace(/\D/g, ''); // Remove non-digits
+                    validatePhoneNumber(this);
+                });
+                
+                input.addEventListener('blur', function() {
+                    validatePhoneNumber(this);
+                });
+            }
+        });
+
+        // Date of birth validation for age restriction (2-10 years)
+        const dateOfBirthInput = document.getElementById('date_of_birth');
+        if (dateOfBirthInput) {
+            // Calculate min and max dates for 2-10 years old
+            const today = new Date();
+            const minDate = new Date(today.getFullYear() - 10, today.getMonth(), today.getDate());
+            const maxDate = new Date(today.getFullYear() - 2, today.getMonth(), today.getDate());
+            
+            // Set min and max attributes
+            dateOfBirthInput.min = minDate.toISOString().split('T')[0];
+            dateOfBirthInput.max = maxDate.toISOString().split('T')[0];
+            
+            // Validate age on input change
+            dateOfBirthInput.addEventListener('change', function() {
+                validateAge(this);
+            });
+            
+            // Validate age on blur
+            dateOfBirthInput.addEventListener('blur', function() {
+                validateAge(this);
+            });
+        }
+
+        // Function to validate age
+        function validateAge(input) {
+            const selectedDate = new Date(input.value);
+            const today = new Date();
+            const age = today.getFullYear() - selectedDate.getFullYear();
+            const monthDiff = today.getMonth() - selectedDate.getMonth();
+            
+            // Calculate exact age
+            let exactAge = age;
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < selectedDate.getDate())) {
+                exactAge--;
+            }
+            
+            const errorElement = document.getElementById('date_of_birth_error');
+            
+            if (exactAge < 2 || exactAge > 10) {
+                input.classList.add('is-invalid');
+                if (errorElement) {
+                    errorElement.style.display = 'block';
+                }
+                return false;
+            } else {
+                input.classList.remove('is-invalid');
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+                return true;
+            }
+        }
+    </script>
+
+    <style>
+        .footer-brand h5 {
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link-footer {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link-footer:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-contact p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact i {
+            color: var(--primary-color);
+            width: 20px;
+        }
+
+        .footer-divider {
+            border-color: rgba(255, 255, 255, 0.2);
+            margin: 2rem 0 1rem;
+        }
+
+        .footer h5 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        /* Enhanced form validation styles */
+        .form-control.is-invalid {
+            border-color: var(--danger-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 107, 107, 0.25);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.3);
+        }
+    </style>
+
+    <!-- Back to top button -->
+    <a href="#home" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+        // Back to top button functionality
+        window.addEventListener('scroll', function() {
+            const backToTop = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html> 
